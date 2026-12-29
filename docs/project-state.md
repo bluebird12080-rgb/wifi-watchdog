@@ -26,7 +26,7 @@ Tài liệu này là nguồn theo dõi trạng thái hiện tại, mức độ h
 | **2. Agentic SDLC Workflow** | **Mới được mô tả trong tài liệu:** quy trình 5 giai đoạn (`Plan → Build → Verify → Integrate → Deliver`), 5 cổng kiểm soát (`G0–G4`) và mục riêng "Trạng thái kết thúc khi chưa đạt G4" (`Bàn giao còn thiếu kiểm chứng`, `Dừng/hủy`). | Chưa có thông số/tiêu chí nghiệm thu định lượng cho đợt triển khai tool cụ thể; **chưa cấu hình** cơ chế tự động hóa kiểm soát cổng; **chưa kiểm chứng hoạt động** (G0–G4 chưa được đánh giá cho một đợt triển khai tool). | `docs/workflow.md`, `AGENTS.md` |
 | **3. AI Agents (Specialized)** | **Mới được mô tả trong tài liệu:** phân công 5 vai trò agent (`Planning`, `Coding`, `Review`, `Security`, `Ops`) theo mô hình đã chọn ban đầu là **1 agent đảm nhiệm tuần tự các vai trò**, phân biệt tự rà soát với review độc lập. | Chưa vận hành đủ vòng đời các vai trò trong một đợt triển khai tool; **chưa kiểm chứng hoạt động** thực tế. *(Việc chưa tạo subagent là lựa chọn chủ động ban đầu, không phải thiếu sót.)* | `docs/roles.md`, `AGENTS.md` |
 | **4. Context & Knowledge** | **Đã cấu hình** tệp hướng dẫn gốc `AGENTS.md` và khởi tạo bộ tài liệu nền (`docs/workflow.md`, `docs/roles.md`, `docs/project-state.md`) kèm yêu cầu đọc khi bắt đầu và cập nhật sau mỗi nhiệm vụ. | Chưa có dữ kiện đã xác minh về triệu chứng/nguyên nhân mất kết nối thực tế và môi trường chi tiết của laptop Windows 10; chưa có chuỗi lịch sử cập nhật qua các đợt triển khai tool (**chưa kiểm chứng hoạt động**). | `AGENTS.md`, `docs/workflow.md`, `docs/roles.md`, `docs/project-state.md` |
-| **5. Tools & Integrations** | **Mới được mô tả trong tài liệu:** xác định Git, PR, CI, quy tắc merge và định danh bản phát hành là yêu cầu thực hành của dự án; đã tạo sẵn tệp `.gitignore` ở gốc dự án (nhưng **Git chưa thiết lập**). | **Chưa cấu hình / chưa thiết lập** Git, GitHub, PR, CI, quy tắc merge, công cụ build/test/lint và công cụ chạy trên PC cũng như laptop Windows 10; **chưa kiểm chứng hoạt động**. | `docs/workflow.md`, `docs/roles.md`, `.gitignore` |
+| **5. Tools & Integrations** | **Đã cấu hình & kiểm chứng hoạt động (mức khởi tạo/push):** Git cục bộ (nhánh `main`), `.gitignore` và repository GitHub công khai `https://github.com/bluebird12080-rgb/wifi-watchdog` (commit `765d5db`). **Mới được mô tả trong tài liệu:** yêu cầu thực hành PR, CI, quy tắc merge và định danh bản phát hành. | **Chưa cấu hình / chưa thiết lập** mẫu PR, workflow CI, quy tắc merge/bảo vệ nhánh, quy ước định danh bản phát hành, công cụ build/test/lint và công cụ chạy trên PC cũng như laptop Windows 10; **chưa kiểm chứng hoạt động** cho luồng PR/CI. | `docs/workflow.md`, `docs/roles.md`, `.gitignore`, `EVD-001` |
 | **6. Guardrails** | **Đã cấu hình** các giới hạn hành động và yêu cầu bằng chứng trong `AGENTS.md`, kết hợp `.gitignore` loại trừ `logs/`, `*.log`, `.env`, `.env.*`, `config.local.*` (giữ ngoại lệ `.env.example`); **mới được mô tả trong tài liệu** việc `Security` tham gia xuyên suốt G0–G4 và giới hạn hoàn tác theo phương án đã duyệt/quyền đã cấp. | **Chưa cấu hình** cơ chế tự động quét bí mật hoặc kiểm tra tuân thủ trong CI/hook (lưu ý: `.gitignore` **không phải** cơ chế tự phát hiện mọi bí mật); **chưa kiểm chứng hoạt động** qua một đợt triển khai tool thực tế. | `AGENTS.md`, `docs/roles.md`, `.gitignore` |
 | **7. Observability & Outcomes** | **Mới được mô tả trong tài liệu:** yêu cầu bằng chứng thực tế, bảng bằng chứng, phân biệt rõ dữ kiện đã xác minh với giả định/chưa xác minh và tiêu chí đánh giá nghiệm thu cổng G4. | **Chưa cấu hình** cơ chế ghi log vận hành, thu thập bằng chứng chạy thực tế trên laptop Windows 10 và chỉ số nghiệm thu định lượng; **chưa kiểm chứng hoạt động** (chưa có kiểm tra thực thi nào). | `AGENTS.md`, `docs/workflow.md`, `docs/project-state.md` |
 
@@ -46,25 +46,25 @@ Tài liệu này là nguồn theo dõi trạng thái hiện tại, mức độ h
 | `DEC-006` | Chỉ thực hiện hoặc hướng dẫn hoàn tác trên laptop Windows 10 theo phương án đã duyệt và quyền đã cấp; nếu chưa có phương án phù hợp thì dừng thử nghiệm, báo trạng thái và xin quyết định tiếp theo. | Đã xác nhận | `docs/roles.md` (mục 6. Ops) |
 | `DEC-007` | Phạm vi đợt triển khai công cụ đầu tiên, ngôn ngữ/công nghệ lập trình, kiến trúc và cấu trúc mã nguồn. | Chưa chốt | Chưa có |
 | `DEC-008` | Thông số nghiệp vụ/reconnect, tiêu chí nghiệm thu định lượng, ngưỡng coverage, quy ước Git/PR/CI/merge, định danh bản phát hành và phương án đóng gói/hoàn tác. | Chưa chốt | Chưa có |
+| `DEC-009` | Khởi tạo Git cục bộ (nhánh `main`) và tạo repository GitHub công khai (`wifi-watchdog`). | Đã xác nhận | Người dùng xác nhận trực tiếp trong phiên làm việc (2026-12-29) |
 
 ---
 
 ## 4. Bảng bằng chứng
 
-> **Ghi chú:** Hiện **chưa có kiểm tra thực thi nào** (chưa có mã nguồn, chưa chạy unit test, chưa chạy CI, chưa kiểm chứng trên laptop Windows 10). Không tạo dòng kết quả minh họa để tránh nhầm lẫn với kết quả thật.
+> **Ghi chú:** Hiện **chưa có kiểm tra thực thi mã nguồn, unit test, CI hay kiểm chứng trên laptop Windows 10** (các hạng mục này vẫn ở trạng thái **chưa xác minh**). Bảng dưới đây chỉ ghi nhận các thao tác/kiểm tra đã thực sự chạy.
 
 | Mã bằng chứng | Kiểm tra/thao tác | Phiên bản liên quan | Môi trường | Kết quả | Đường dẫn bằng chứng |
 | --- | --- | --- | --- | --- | --- |
-| Chưa có | Chưa có kiểm tra thực thi nào được chạy (dự án đang ở giai đoạn thiết lập nền tài liệu). | Chưa có (chưa gán định danh bản phát hành) | Chưa thực hiện | Chưa xác minh | Chưa có |
+| `EVD-001` | Khởi tạo Git cục bộ (`git init -b main`), commit bộ tài liệu nền (5 tệp) và tạo/đẩy lên repository GitHub công khai `wifi-watchdog` (`gh repo create ... --public --push`), đối chiếu `git log -n 1 --oneline` và `git remote -v`. | Commit `765d5db` (chưa gán định danh bản phát hành) | PC phát triển (Windows) & GitHub (`bluebird12080-rgb/wifi-watchdog`) | Đạt (đã tạo nhánh `main`, đẩy thành công lên `origin/main`) | `https://github.com/bluebird12080-rgb/wifi-watchdog/commit/765d5db` |
 
 ---
 
 ## 5. Việc tiếp theo và những câu hỏi còn mở
 
 ### Việc tiếp theo (chờ người dùng quyết định thứ tự và phạm vi)
-1. Rà soát bộ tài liệu nền hiện có (`AGENTS.md`, `docs/workflow.md`, `docs/roles.md`, `docs/project-state.md`) xem đã đủ để kết thúc bước thiết lập nền hay cần bổ sung thêm.
-2. Khi người dùng cho phép, thiết lập lớp **Git / PR / CI** (khởi tạo repo, quy ước nhánh, mẫu PR, quy tắc merge, CI cơ bản).
-3. Bắt đầu giai đoạn **Plan** cho đợt làm việc đầu tiên nhằm chốt đủ 4 nội dung bắt buộc của cổng **G0** (tiêu chí nghiệm thu, kết quả mong đợi, cách kiểm chứng, môi trường kiểm chứng) trước khi chuyển sang **Build**.
+1. Hoàn thiện phần còn lại của lớp **PR / CI / quy tắc merge** (tạo mẫu PR, workflow CI cơ bản, thiết lập quy tắc bảo vệ nhánh `main` nếu người dùng đồng ý).
+2. Bắt đầu giai đoạn **Plan** cho đợt làm việc đầu tiên nhằm chốt đủ 4 nội dung bắt buộc của cổng **G0** (tiêu chí nghiệm thu, kết quả mong đợi, cách kiểm chứng, môi trường kiểm chứng) trước khi chuyển sang **Build**.
 
 ### Những câu hỏi còn mở (đang ở trạng thái **chưa chốt**)
 - **Bối cảnh sự cố thực tế:** Triệu chứng, tần suất và hoàn cảnh mất kết nối Wi-Fi trên laptop Windows 10 đích là gì?
