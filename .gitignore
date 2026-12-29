@@ -1,0 +1,9 @@
+# Logs
+logs/
+*.log
+
+# Local environment and configuration files
+.env
+.env.*
+!.env.example
+config.local.*
